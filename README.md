@@ -1,46 +1,60 @@
-# Getting Started with Create React App
+# React Platform (WSEI)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A multi-page dashboard for a corporate knowledge and contracts platform, built in React + TypeScript against public mock APIs.
 
-## Available Scripts
+Course project at WSEI Kraków, March–July 2021.
 
-In the project directory, you can run:
+## What it does
 
-### `yarn start`
+- **Home**: profile tile, a slider of workspaces, "Latest publications" and a "Resume your work" feed with text filter, "All / Followed" dropdown and pagination.
+- **Entities**: a grid of entities with mosaic / list toggle, alphabetical sort, text search, category filter and a full-screen mode.
+- **Profile**: a profile card with an edit mode, plus a longer form (fees, proposals, internal reviews).
+- **Workspace**: workspace header, three "start here" tiles and a filterable feed of updates.
+- Top bar with search and an expandable navigation menu; left menu; 404 page.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+All content (users, posts, comments, photos) comes from [JSONPlaceholder](https://jsonplaceholder.typicode.com/), so the texts are placeholders by design.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## How it works
 
-### `yarn test`
+- **Redux + redux-thunk** store with four slices: `users`, `posts`, `comments`, `photos` (`src/reducers`, `src/actions`). Data is fetched once in `MainPage` and shared across pages.
+- **React Router 5** for the pages (`src/entities/routes.ts`, `src/Pages`).
+- **styled-components** for all styling, with a shared colour palette in `src/styledHelpers`.
+- Components grouped by **atomic design** (`atoms`, `molecules`, `organisms`) inside each page.
+- Filtering, sorting and pagination are done client-side on the fetched lists.
+- Material UI for a few controls (pagination, icon buttons), `keen-slider` for the workspace carousel, `react-full-screen` for the full-screen view.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Tech stack
 
-### `yarn build`
+React 17, TypeScript 4, Redux, redux-thunk, React Router 5, styled-components, Material UI 4, keen-slider.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Run it locally
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The project uses `react-scripts` 4, which expects Node 14 or 16.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+yarn install
+yarn start      # http://localhost:3000
+```
 
-### `yarn eject`
+`npm install && npm start` works as well (a `package-lock.json` is included).
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Project structure
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+src/
+  Pages/          Home, Entities, Profile, Workspace, NotFound, ...
+    <Page>/atoms, molecules, organisms, styles
+  components/     TopBar, LeftMenu
+  actions/        thunks fetching users, posts, comments, photos
+  reducers/       Redux slices and the root state type
+  entities/       TypeScript types and route list
+  media/          icons and reference mockups (page1.png, workspace.png, ...)
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Status
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Archived student project, not maintained. The filter modal on the Entities page was left unfinished.
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+More of my work: [madejski.ai](https://madejski.ai)
